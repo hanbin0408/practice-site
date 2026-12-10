@@ -1,0 +1,17 @@
+{
+  "name": "practice-site",
+  "version": "1.0.0",
+  "description": "연습용 CI 프로젝트: 평수 → 제곱미터 변환기",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>평수 → 제곱미터 변환기</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 4rem auto; padding: 0 1rem; }
+    input, button { font-size: 1rem; padding: .5rem; }
+    #result { margin-top: 1rem; font-size: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>평수 → 제곱미터</h1>
+  <form id="form">
+    <label for="pyeong">평수</label>
+    <input id="pyeong" type="number" min="0" step="any" required>
+    <button type="submit">변환</button>
+  </form>
+  <p id="result" aria-live="polite"></p>
+  <script type="module">
+    import { pyeongToSqm } from './src/convert.js';
+    const form = document.getElementById('form');
+    const result = document.getElementById('result');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = Number(document.getElementById('pyeong').value);
+      try {
+        result.textContent = `${value}평 = ${pyeongToSqm(value)}㎡`;
+      } catch (err) {
+        result.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

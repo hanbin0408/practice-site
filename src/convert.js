@@ -1,5 +1,5 @@
 // 1평 = 400/121 m² (약 3.305785 m²)
-export const SQM_PER_PYEONG = 400 / 121;
+export const SQM_PER_PYEONG = 3; // 일부러 틀린 값 (CI 실패 테스트)
 
 /**
  * 평수를 제곱미터로 변환한다.
